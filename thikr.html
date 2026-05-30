@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <link rel="stylesheet" href="responsive.css">
+    <!-- شعار الموقع - مسجد مضيء مع كلمة الله أكبر -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    
+    <!-- عنوان الموقع -->
+    <title>توحيد - موقع ديني إسلامي </title>
+    
+    <!-- وصف الموقع -->
+    <meta name="description"
+        content="موقع توحيد - موقع ديني إسلامي يقدم أسماء الله الحسنى، الأحاديث النبوية الصحيحة، الأذكار، الفتاوى، والقرآن الكريم بتصميم أنيق وجذاب.">
+    <meta name="keywords" content="توحيد, دين إسلامي, أسماء الله الحسنى, أحاديث نبوية, أذكار, فتاوى, قرآن, إسلام">
+    <meta name="author" content="توحيد">
+    <meta name="theme-color" content="#c9a03d">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 1.5rem;
+        }
+
+        :root {
+            --bg-primary: #fffef7;
+            --card-bg: #ffffff;
+            --text-primary: #2c2b28;
+            --text-secondary: #5e5b55;
+            --accent-gold: #c9a03d;
+            --accent-gold-light: #f5e6c8;
+            --accent-gold-dark: #a67c1e;
+            --border-light: #f0e2c5;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark {
+            --bg-primary: #1e1b16;
+            --card-bg: #2c2820;
+            --text-primary: #f3efdf;
+            --text-secondary: #cfc8b6;
+            --accent-gold: #e6bc6e;
+            --accent-gold-light: #4a3e2c;
+            --accent-gold-dark: #c9a03d;
+            --border-light: #4a4238;
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 2rem;
+            background: var(--accent-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            color: #2c2b28;
+            text-decoration: none;
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent-gold);
+            margin-bottom: 2rem;
+            font-family: 'Reem Kufi', sans-serif;
+        }
+
+        .zekr-card {
+            background: var(--card-bg);
+            border-radius: 40px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border-right: 6px solid var(--accent-gold);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .zekr-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            flex: 2;
+            margin-bottom: 0.5rem;
+        }
+
+        .counter-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--accent-gold-light);
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+        }
+
+        .counter-area span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: 'Reem Kufi', sans-serif;
+            color: var(--accent-gold-dark);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .counter-area button {
+            background: var(--accent-gold);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+
+        .counter-area button:hover {
+            transform: scale(1.05);
+            background: var(--accent-gold-dark);
+        }
+
+        .target {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-right: 0.5rem;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 600px) {
+            .zekr-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+        <h1><i class="fas fa-pray"></i> الأذكار اليومية</h1>
+        <div class="zekr-card">
+            <div class="zekr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ</div>
+            <div class="counter-area"><button class="decr">-</button><span class="count">0</span><button
+                    class="incr">+</button><span class="target"> / 100</span></div>
+        </div>
+        <div class="zekr-card">
+            <div class="zekr-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ
+                وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+            <div class="counter-area"><button class="decr">-</button><span class="count">0</span><button
+                    class="incr">+</button><span class="target"> / 10</span></div>
+        </div>
+        <div class="zekr-card">
+            <div class="zekr-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ
+                وَأَتُوبُ إِلَيْهِ</div>
+            <div class="counter-area"><button class="decr">-</button><span class="count">0</span><button
+                    class="incr">+</button><span class="target"> / 100</span></div>
+        </div>
+        <div class="zekr-card">
+            <div class="zekr-text">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ
+                الْعَظِيمِ</div>
+            <div class="counter-area"><button class="decr">-</button><span class="count">0</span><button
+                    class="incr">+</button><span class="target"> / 7</span></div>
+        </div>
+        <div class="zekr-card">
+            <div class="zekr-text">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى
+                إِبْرَاهِيمَ وَآلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ</div>
+            <div class="counter-area"><button class="decr">-</button><span class="count">0</span><button
+                    class="incr">+</button><span class="target"> / 10</span></div>
+        </div>
+        <div class="footer"><i class="fas fa-dove"></i> وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ</div>
+    </div>
+    <script>
+        document.querySelectorAll('.zekr-card').forEach(card => {
+            const countSpan = card.querySelector('.count');
+            const incrBtn = card.querySelector('.incr');
+            const decrBtn = card.querySelector('.decr');
+            let count = 0;
+            incrBtn.addEventListener('click', () => { count++; countSpan.textContent = count; });
+            decrBtn.addEventListener('click', () => { if (count > 0) count--; countSpan.textContent = count; });
+        });
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'dark') body.classList.add('dark');
+    </script>
+</body>
+
+</html>

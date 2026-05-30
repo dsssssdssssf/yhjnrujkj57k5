@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <link rel="stylesheet" href="responsive.css">
+    <!-- شعار الموقع - مسجد مضيء مع كلمة الله أكبر -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    
+    <!-- عنوان الموقع -->
+    <title>توحيد - موقع ديني إسلامي </title>
+    
+    <!-- وصف الموقع -->
+    <meta name="description"
+        content="موقع توحيد - موقع ديني إسلامي يقدم أسماء الله الحسنى، الأحاديث النبوية الصحيحة، الأذكار، الفتاوى، والقرآن الكريم بتصميم أنيق وجذاب.">
+    <meta name="keywords" content="توحيد, دين إسلامي, أسماء الله الحسنى, أحاديث نبوية, أذكار, فتاوى, قرآن, إسلام">
+    <meta name="author" content="توحيد">
+    <meta name="theme-color" content="#c9a03d">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Amiri', 'Tajawal', serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        :root {
+            --bg-primary: #fffef7;
+            --bg-secondary: #fff9e6;
+            --card-bg: #ffffff;
+            --text-primary: #2c2b28;
+            --text-secondary: #5e5b55;
+            --accent-gold: #c9a03d;
+            --accent-gold-light: #f5e6c8;
+            --accent-gold-dark: #a67c1e;
+            --border-light: #f0e2c5;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        body.dark {
+            --bg-primary: #1e1b16;
+            --bg-secondary: #2a261f;
+            --card-bg: #2c2820;
+            --text-primary: #f3efdf;
+            --text-secondary: #cfc8b6;
+            --accent-gold: #e6bc6e;
+            --accent-gold-light: #4a3e2c;
+            --accent-gold-dark: #c9a03d;
+            --border-light: #4a4238;
+            --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--accent-gold);
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            color: #2c2b28;
+            text-decoration: none;
+            font-family: 'Reem Kufi', sans-serif;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            transition: 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .back-btn:hover {
+            background: var(--accent-gold-dark);
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent-gold);
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        h1 i {
+            font-size: 2rem;
+            animation: gentlePulse 2s infinite;
+        }
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .sub-header {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed var(--border-light);
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        /* تنسيق البطاقات المزدوجة (صورة + شرح متبادل) */
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin: 3rem 0;
+            background: var(--card-bg);
+            border-radius: 48px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        .info-row.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .info-image {
+            flex: 1;
+            text-align: center;
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            padding: 1rem;
+        }
+
+        .info-image img {
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 32px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+            border: 2px solid var(--accent-gold-light);
+        }
+
+        .info-text {
+            flex: 2;
+        }
+
+        .info-text h3 {
+            font-family: 'Reem Kufi', sans-serif;
+            color: var(--accent-gold);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-text p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .verse {
+            background: var(--bg-secondary);
+            padding: 0.8rem;
+            border-radius: 28px;
+            border-right: 4px solid var(--accent-gold);
+            font-family: 'Amiri', serif;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .info-row {
+                flex-direction: column;
+            }
+
+            .info-row.reverse {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-right"></i> العودة للرئيسية</a>
+        <h1><i class="fas fa-kaaba"></i> بيت الله الحرام والقبلتان <i class="fas fa-star-of-life"></i></h1>
+        <div style="text-align: center;">
+            <div class="sub-header"><i class="fas fa-mosque"></i> مكة المكرمة - المدينة المنورة - المسجد الأقصى - قبة
+                الصخرة</div>
+        </div>
+
+        <!-- 1. مكة المكرمة (صورة على اليمين، شرح على اليسار) -->
+        <div class="info-row">
+            <div class="info-image">
+                <img src="https://th.bing.com/th/id/R.d574f4c2e083888bead795cf1eff1390?rik=UvhT%2bDH5h6cyfg&riu=http%3a%2f%2fwww.almazarat.com%2fuploads%2fimages%2fblog%2f261559_24-500-COPY-7.jpg&ehk=rBhDQ6jcIYGhLiCl2dJooV4xxHB37lhQQoye1ZCZOEM%3d&risl=&pid=ImgRaw&r=0"
+                    alt="الكعبة المشرفة في مكة المكرمة">
+            </div>
+<div class="info-text">
+    <h3>مكة المكرمة والقبلة في الإسلام</h3>
+
+    <p>
+        مكة المكرمة هي البلد الذي اختاره الله تعالى ليكون فيه بيته الحرام، وفيه الكعبة المشرفة التي هي قبلة المسلمين في
+        الصلاة. قال الله تعالى:
+        <strong>﴿ إِنَّ أَوَّلَ بَيْتٍ وُضِعَ لِلنَّاسِ لَلَّذِي بِبَكَّةَ مُبَارَكًا وَهُدًى لِلْعَالَمِينَ ﴾</strong>
+        [آل عمران: 96].
+    </p>
+
+    <p>
+        تقع مكة في أرض الحجاز، وقد رفع النبي إبراهيم وابنه إسماعيل عليهما السلام قواعد الكعبة بأمر من الله تعالى، قال
+        سبحانه:
+       <P><strong>﴿ وَإِذْ يَرْفَعُ إِبْرَاهِيمُ القَوَاعِدَ مِنَ البَيْتِ وَإِسْمَاعِيلُ ﴾</strong>[البقرة: 127].</p>
+       
+    </p>
+
+    <p>
+        وجعل الله الكعبة المشرفة قبلة للمسلمين أينما كانوا، حيث يتوجهون إليها في صلاتهم امتثالًا لأمر الله تعالى:
+       <p><strong>﴿ قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِى ٱلسَّمَآءِ ۖ فَلَنُوَلِّيَنَّكَ قِبْلَةًۭ تَرْضَىٰهَا ۚ فَوَلِّ وَجْهَكَ شَطْرَ
+    ٱلْمَسْجِدِ ٱلْحَرَامِ ۚ وَحَيْثُ مَا كُنتُمْ فَوَلُّوا۟ وُجُوهَكُمْ شَطْرَهُۥ ۗ وَإِنَّ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ
+    لَيَعْلَمُونَ أَنَّهُ ٱلْحَقُّ مِن رَّبِّهِمْ ۗ وَمَا ٱللَّهُ بِغَـٰفِلٍ عَمَّا يَعْمَلُونَُ﴾</strong>[البقرة: 144].</p>
+        
+    </p>
+
+    <p>
+        وكانت القبلة الأولى للمسلمين هي المسجد الأقصى في بيت المقدس، ثم أمر الله تعالى بتحويل القبلة إلى الكعبة في مكة
+        لحكمة يعلمها سبحانه.
+    </p>
+
+    <p>
+        ومكة المكرمة بلد مبارك ومكان عظيم جعله الله موضع عبادته، ومن دخله كان آمنًا، قال تعالى:
+        <strong>﴿ وَمَنْ دَخَلَهُ كَانَ آمِنًا ﴾</strong>
+       <p> [آل عمران: 97].</p>
+    </p>
+
+    <div class="verse">
+        بذلك تكون مكة المكرمة مركزًا عظيمًا في الإسلام، وقبلة المسلمين، ومكانًا مقدسًا جعله الله لعبادته وحده لا شريك
+        له.
+    </div>
+</div>>
+        </div>
+
+        <!-- 2. المدينة المنورة (صورة على اليسار، شرح على اليمين) -->
+        <div class="info-row reverse">
+            <div class="info-image">
+                <img src="https://nabza.net/wp-content/uploads/2021/10/image001.jpg"
+                    alt="المسجد النبوي في المدينة المنورة">
+            </div>
+        <div class="info-text">
+            <h3>المدينة المنورة والمسجد النبوي الشريف</h3>
+        
+            <p>
+                المدينة المنورة هي المدينة التي هاجر إليها النبي محمد ﷺ، وفيها تأسست أول دولة إسلامية، وهي من أقدس المدن عند
+                المسلمين. قال النبي ﷺ:
+                <strong>“إنها طيبة، تنفي الخبث كما تنفي النار خبث الحديد”</strong> (متفق عليه).
+            </p>
+        
+            <p>
+                وتقع المدينة المنورة في أرض الحجاز، وهي المدينة التي استقبلت النبي ﷺ وأصحابه بعد الهجرة من مكة، وفيها عاش وبنى
+                المجتمع الإسلامي الأول.
+            </p>
+        
+            <p>
+                ويقع فيها المسجد النبوي الشريف الذي بناه النبي ﷺ بنفسه بعد وصوله إليها، وهو ثاني أقدس المساجد في الإسلام بعد
+                المسجد الحرام في مكة.
+            </p>
+        
+            <p>
+                وفي المسجد النبوي توجد الروضة الشريفة وقبر النبي محمد ﷺ وصاحبيه أبي بكر الصديق وعمر بن الخطاب رضي الله عنهما.
+            </p>
+        
+            <p>
+                ويعد المسجد النبوي مكانًا عظيمًا للصلاة والعبادة، وقد قال النبي ﷺ:
+                <strong>“صلاة في مسجدي هذا خير من ألف صلاة فيما سواه إلا المسجد الحرام”</strong> (متفق عليه).
+            </p>
+        
+            <div class="verse">
+                وبذلك تكون المدينة المنورة من أعظم مدن الإسلام، لأنها دار الهجرة ومقر المسجد النبوي الشريف ومكان انتشار نور
+                الإسلام.
+            </div>
+        </div>
+        </div>
+
+        <!-- 3. المسجد الأقصى (قبلة المسلمين الأولى) (صورة على اليمين، شرح على اليسار) -->
+        <div class="info-row">
+            <div class="info-image">
+                <img src="https://cdn.britannica.com/34/249434-050-B5256DCA/Al-Aqsa-Mosque-on-the-territory-of-the-interior-of-the-Temple-Mount-in-the-Old-City-in-Jerusalem-Israel.jpg"
+                    alt="المسجد الأقصى في القدس">
+            </div>
+            <div class="info-text">
+                <h3>المسجد الأقصى في الإسلام</h3>
+            
+                <p>
+                    المسجد الأقصى هو أحد أقدس المساجد في الإسلام، وهو أولى القبلتين وثالث الحرمين الشريفين، وقد بارك الله ما حوله.
+                    قال الله تعالى:
+                    <strong>﴿ سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ
+                        الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ ﴾</strong>
+                    [الإسراء: 1].
+                </p>
+            
+                <p>
+                    يقع المسجد الأقصى في مدينة القدس، وهو المكان الذي أُسري بالنبي محمد ﷺ إليه من المسجد الحرام في مكة المكرمة، ثم
+                    عُرج به إلى السماء في حادثة الإسراء والمعراج.
+                </p>
+            
+                <p>
+                    وقد كان المسجد الأقصى هو القبلة الأولى للمسلمين في الصلاة، ثم تحولت القبلة إلى الكعبة المشرفة في مكة بأمر من
+                    الله تعالى.
+                </p>
+            
+                <p>
+                    للمسجد الأقصى مكانة عظيمة في الإسلام، فهو أرض مباركة، ومسرى النبي ﷺ، ومكان عبادة الأنبياء من قبله، وقد ورد في
+                    السنة فضل شدّ الرحال إليه مع المسجد الحرام ومسجد النبي ﷺ.
+                </p>
+            
+                <div class="verse">
+                    قال النبي ﷺ: "لا تُشَدُّ الرِّحالُ إلا إلى ثلاثةِ مساجد: المسجد الحرام، ومسجدي هذا، والمسجد الأقصى" (متفق عليه).
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. قبة الصخرة (صورة على اليسار، شرح على اليمين) -->
+        <div class="info-row reverse">
+            <div class="info-image">
+                <img src="https://www.shutterstock.com/image-photo/jerusalem-temple-mount-dome-rock-600w-2233293837.jpg"
+                    alt="قبة الصخرة المشرفة في القدس">
+            </div>
+            <div class="info-text">
+                <h3>قبة الصخرة في القدس</h3>
+            
+                <p>
+                    قبة الصخرة هي معلم إسلامي بارز يقع داخل المسجد الأقصى في مدينة القدس، وهي من أقدم وأشهر المعالم الإسلامية في
+                    العالم.
+                    وقد بارك الله الأرض التي حولها، كما ورد في القرآن الكريم:
+                    <strong>﴿ سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ
+                        الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ ﴾</strong>
+                    [الإسراء: 1].
+                </p>
+            
+                <p>
+                    تقع قبة الصخرة في قلب المسجد الأقصى، وتتميز بقبّتها الذهبية الشهيرة التي أصبحت رمزًا لمدينة القدس الإسلامية.
+                </p>
+            
+                <p>
+                    ويُعتقد أنها المكان الذي عُرج بالنبي محمد ﷺ منه إلى السماوات في حادثة الإسراء والمعراج، وهي حادثة عظيمة في
+                    العقيدة الإسلامية.
+                </p>
+            
+                <p>
+                    قبة الصخرة ليست مسجدًا منفصلًا، بل هي جزء من ساحة المسجد الأقصى المبارك، الذي يُعد من أقدس المساجد في الإسلام.
+                </p>
+            
+                <p>
+                    وقد اكتسبت مكانة دينية وتاريخية كبيرة لأنها ترتبط بأحداث إيمانية عظيمة ورد ذكرها في القرآن والسنة.
+                </p>
+            
+                <div class="verse">
+                    وبذلك تبقى قبة الصخرة رمزًا إسلاميًا مهمًا داخل المسجد الأقصى المبارك، ودليلًا على قدسية أرض القدس في الإسلام.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. قصة القبلتين وتفصيلها (شرح عام) -->
+        <div class="info-row">
+            <div class="info-image">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.G0YMBcPkc550ca0S12d5QwHaEV?rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="صورة توضيحية لتحويل القبلة">
+            </div>
+            <div class="info-text">
+                <h3>تحويل القبلة: من المسجد الأقصى إلى الكعبة</h3>
+            
+                <p>
+                    كانت القبلة الأولى للمسلمين هي المسجد الأقصى في بيت المقدس، حيث كان المسلمون يتوجهون إليه في صلاتهم بأمر من الله
+                    تعالى في بداية الإسلام.
+                </p>
+            
+                <p>
+                    ثم نزل أمر الله تعالى بتحويل القبلة إلى المسجد الحرام في مكة المكرمة، وذلك لحكمة إلهية عظيمة، قال الله تعالى:
+                    <strong>﴿ قَدْ نَرَىٰ تَقَلُّبَ وَجْهِكَ فِي السَّمَاءِ فَلَنُوَلِّيَنَّكَ قِبْلَةً تَرْضَاهَا فَوَلِّ وَجْهَكَ
+                        شَطْرَ الْمَسْجِدِ الْحَرَامِ ﴾</strong>
+                    [البقرة: 144].
+                </p>
+            
+                <p>
+                    فاستجاب النبي محمد ﷺ لأمر الله، وتحولت القبلة من المسجد الأقصى إلى الكعبة المشرفة في مكة، وأصبح المسلمون يتوجهون
+                    إليها في جميع صلواتهم.
+                </p>
+            
+                <p>
+                    ويُعد هذا التحويل حدثًا مهمًا في تاريخ الإسلام، لأنه يبين طاعة المسلمين لأمر الله، وارتباطهم بالمسجد الحرام الذي
+                    بناه النبي إبراهيم عليه السلام.
+                </p>
+            
+                <div class="verse">
+                    وبذلك أصبحت الكعبة المشرفة هي قبلة المسلمين إلى يومنا هذا بأمر من الله تعالى وحكمته.
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <i class="fas fa-dove"></i> وَذَكِّرْ فَإِنَّ الذِّكْرَىٰ تَنفَعُ الْمُؤْمِنِينَ
+        </div>
+    </div>
+
+    <script>
+        // تطبيق الوضع الليلي
+        const body = document.body;
+        if (localStorage.getItem('theme') === 'dark') {
+            body.classList.add('dark');
+        }
+    </script>
+</body>
+
+</html>

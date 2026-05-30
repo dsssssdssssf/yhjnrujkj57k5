@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>القبلة الدقيقة – توحيد | مع خريطة الموقع</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f5e6c8;stop-opacity:1' /%3E%3Cstop offset='50%25' style='stop-color:%23e6bc6e;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23c9a03d;stop-opacity:1' /%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='50%25' cy='30%25' r='50%25'%3E%3Cstop offset='0%25' style='stop-color:%23ffffff;stop-opacity:0.8' /%3E%3Cstop offset='100%25' style='stop-color:%23e6bc6e;stop-opacity:0' /%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23gold)'/%3E%3Ccircle cx='50' cy='40' r='35' fill='url(%23glow)' opacity='0.5'/%3E%3Cpath d='M35 45 L35 35 Q35 20 50 20 Q65 20 65 35 L65 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M30 45 L30 65 Q30 70 35 70 L65 70 Q70 70 70 65 L70 45 Z' fill='white' opacity='0.95'/%3E%3Cpath d='M45 45 L45 70 L55 70 L55 45 Z' fill='%23c9a03d'/%3E%3Ctext x='50' y='92' font-size='12' text-anchor='middle' fill='white' font-family='Amiri, Arial' font-weight='bold' opacity='0.95'%3Eالله أكبر%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #120e0a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .qibla-card {
+            max-width: 550px;
+            width: 100%;
+            background: #1e1813;
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid #c59b27;
+            text-align: center;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(197, 155, 39, 0.2);
+        }
+        .logo {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 1.8rem;
+            color: #e6bc6e;
+            font-weight: 700;
+        }
+        .tawheed {
+            background: rgba(197, 155, 39, 0.15);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            color: #e6bc6e;
+            font-size: 0.85rem;
+            border: 1px solid rgba(197, 155, 39, 0.3);
+        }
+        /* خريطة Google */
+        .map-container {
+            width: 100%;
+            height: 180px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 2px solid #c59b27;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        .compass-wrapper {
+            position: relative;
+            margin: 0.8rem auto;
+            width: 280px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .top-pointer {
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 18px solid #e74c3c;
+            margin-bottom: 5px;
+            transition: border-bottom-color 0.2s;
+        }
+        .compass-container {
+            position: relative;
+            width: 260px;
+            height: 260px;
+        }
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(197,155,39,0.3);
+        }
+        .info-panel {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 0.8rem;
+            border: 1px solid rgba(197, 155, 39, 0.15);
+        }
+        .direction-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+        }
+        .compass-text {
+            font-size: 0.9rem;
+            color: #a89f97;
+        }
+        .qibla-val {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 1.1rem;
+            color: #e6bc6e;
+            font-weight: bold;
+        }
+        .coord-text {
+            font-size: 0.75rem;
+            color: #8c8177;
+            font-family: monospace;
+        }
+        .angle-big {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #e6bc6e;
+            margin: 0.2rem 0;
+            font-family: 'Reem Kufi', sans-serif;
+        }
+        .status-badge {
+            border-radius: 12px;
+            padding: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            background: rgba(231, 76, 60, 0.1);
+            color: #ff9999;
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            transition: all 0.3s;
+        }
+        .permission-btn {
+            background: linear-gradient(135deg, #f5e6c8, #e6bc6e);
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.8rem;
+            color: #120e0a;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+        }
+        .back-home {
+            display: inline-block;
+            color: #a89f97;
+            padding: 0.4rem 1rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+        }
+        .footer {
+            font-size: 0.7rem;
+            color: #6e645c;
+            margin-top: 1rem;
+        }
+        @media (max-width: 500px) {
+            .compass-wrapper { width: 240px; height: 260px; }
+            .compass-container { width: 220px; height: 220px; }
+            .map-container { height: 150px; }
+        }
+        .permission-banner {
+            background: rgba(0,0,0,0.7);
+            border-radius: 16px;
+            padding: 8px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #e6bc6e;
+        }
+    </style>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initMap&v=weekly" defer></script>
+</head>
+<body>
+<div class="qibla-card">
+    <div class="header">
+        <div class="logo">تَوْحِيد</div>
+        <div class="tawheed">لَا إِلٰهَ إِلَّا اللَّهُ</div>
+    </div>
+
+    <div id="mapPermissionBanner" class="permission-banner" style="display: none;">
+        <i class="fas fa-map-marker-alt"></i> سيتم طلب إذن الموقع لتحديد القبلة بدقة وعرض موقعك على الخريطة.
+    </div>
+
+    <div class="map-container">
+        <div id="map"></div>
+    </div>
+
+    <div class="compass-wrapper">
+        <div class="top-pointer" id="topPointer"></div>
+        <div class="compass-container">
+            <canvas id="compassCanvas" width="600" height="600"></canvas>
+        </div>
+    </div>
+
+    <div class="info-panel">
+        <div class="direction-row">
+            <span class="compass-text"><i class="fas fa-compass"></i> انحراف القبلة المباشر:</span>
+            <span class="qibla-val" id="qiblaDirectionText">---</span>
+        </div>
+        <div class="direction-row">
+            <span class="coord-text" id="locationCoords">📍 انتظر تحديد الموقع...</span>
+            <span class="coord-text">الاتجاه الحقيقي: <span id="deviceHeadingValue">---</span>°</span>
+        </div>
+        <div class="angle-big" id="differenceAngle">---°</div>
+        <div class="status-badge" id="alignmentStatus">
+            ⚠️ يرجى تفعيل البوصلة والموقع للحصول على دقة 100%
+        </div>
+        <div style="text-align: center;">
+            <button id="requestBtn" class="permission-btn"><i class="fas fa-satellite-dish"></i> تفعيل البوصلة والموقع</button>
+        </div>
+        <div style="text-align: center;">
+            <a href="javascript:history.back()" class="back-home"><i class="fas fa-home"></i> العودة</a>
+        </div>
+    </div>
+    <div class="footer">
+        <i class="fas fa-info-circle"></i> أدر هاتفك ببطء – عند تطابق السهم الأخضر مع المؤشر الأحمر تهتز الشاشة وتصبح القبلة أمامك.
+    </div>
+</div>
+
+<script>
+    // إحداثيات مكة المكرمة (الكعبة)
+    const MECCA_LAT = 21.422487;
+    const MECCA_LON = 39.826206;
+
+    let userLat = null, userLon = null;
+    let qiblaBearing = null;       // الزاوية الحقيقية للقبلة (بالنسبة للشمال الحقيقي)
+    let deviceTrueHeading = null;   // اتجاه الهاتف الحقيقي (0-360)
+    let compassPermission = false;
+    let hasVibrated = false;
+    let map = null;
+    let marker = null;
+
+    // عناصر DOM
+    const canvas = document.getElementById('compassCanvas');
+    const ctx = canvas.getContext('2d');
+    const qiblaDirectionSpan = document.getElementById('qiblaDirectionText');
+    const locationCoordsSpan = document.getElementById('locationCoords');
+    const deviceHeadingSpan = document.getElementById('deviceHeadingValue');
+    const differenceSpan = document.getElementById('differenceAngle');
+    const alignmentStatusDiv = document.getElementById('alignmentStatus');
+    const requestBtn = document.getElementById('requestBtn');
+    const topPointer = document.getElementById('topPointer');
+
+    let width, height, centerX, centerY, radius;
+
+    // --- دالات مساعدة ---
+    function getDirectionName(deg) {
+        const dirs = ['شمال', 'شمال شرق', 'شرق', 'جنوب شرق', 'جنوب', 'جنوب غرب', 'غرب', 'شمال غرب'];
+        return dirs[Math.round(deg / 45) % 8];
+    }
+
+    function formatDMS(lat, lon) {
+        const f = (v) => {
+            const abs = Math.abs(v);
+            const d = Math.floor(abs);
+            const m = Math.floor((abs - d) * 60);
+            const s = ((abs - d - m/60) * 3600).toFixed(0);
+            return `${d}°${m}'${s}"`;
+        };
+        return `${f(lat)}${lat >= 0 ? 'N' : 'S'} , ${f(lon)}${lon >= 0 ? 'E' : 'W'}`;
+    }
+
+    // حساب زاوية القبلة بدقة عالية (Haversine)
+    function calculateQibla(lat, lon) {
+        const φ1 = lat * Math.PI/180, λ1 = lon * Math.PI/180;
+        const φ2 = MECCA_LAT * Math.PI/180, λ2 = MECCA_LON * Math.PI/180;
+        const Δλ = λ2 - λ1;
+        const y = Math.sin(Δλ) * Math.cos(φ2);
+        const x = Math.cos(φ1)*Math.sin(φ2) - Math.sin(φ1)*Math.cos(φ2)*Math.cos(Δλ);
+        let θ = Math.atan2(y, x) * 180 / Math.PI;
+        return (θ + 360) % 360;
+    }
+
+    // تحديث واجهة المستخدم والاهتزاز
+    function updateUI() {
+        if (qiblaBearing !== null && deviceTrueHeading !== null && compassPermission) {
+            let heading = deviceTrueHeading;
+            deviceHeadingSpan.innerText = heading.toFixed(0);
+
+            let diff = (qiblaBearing - heading + 360) % 360;
+            let diffToTarget = Math.min(diff, 360 - diff);
+            differenceSpan.innerText = `${diffToTarget.toFixed(0)}°`;
+            qiblaDirectionSpan.innerHTML = `${getDirectionName(diff)} ${diff.toFixed(0)}°`;
+
+            const isAligned = diffToTarget <= 3;
+            if (isAligned) {
+                alignmentStatusDiv.innerHTML = '✅ القبلة صحيحة ✅';
+                alignmentStatusDiv.style.background = "rgba(46, 204, 113, 0.2)";
+                alignmentStatusDiv.style.color = "#2ecc71";
+                alignmentStatusDiv.style.borderColor = "rgba(46, 204, 113, 0.4)";
+                topPointer.style.borderBottomColor = "#2ecc71";
+                if (!hasVibrated && navigator.vibrate) {
+                    navigator.vibrate(100);
+                    hasVibrated = true;
+                }
+            } else {
+                alignmentStatusDiv.innerHTML = '⚠️ أدر الهاتف حتى يصبح السهم الأخضر في الأعلى';
+                alignmentStatusDiv.style.background = "rgba(231, 76, 60, 0.15)";
+                alignmentStatusDiv.style.color = "#ff9999";
+                alignmentStatusDiv.style.borderColor = "rgba(231, 76, 60, 0.3)";
+                topPointer.style.borderBottomColor = "#e74c3c";
+                hasVibrated = false;
+            }
+        }
+        if (userLat && userLon) {
+            locationCoordsSpan.innerHTML = `📍 ${formatDMS(userLat, userLon)}`;
+        }
+    }
+
+    // رسم البوصلة (حافظنا على التصميم السابق لكن دقة أعلى)
+    function drawCompass() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        ctx.save();
+        ctx.translate(centerX, centerY);
+
+        if (deviceTrueHeading !== null && compassPermission) {
+            ctx.rotate(-deviceTrueHeading * Math.PI / 180);
+        }
+
+        // الخلفية
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = "#261f18";
+        ctx.fill();
+        ctx.strokeStyle = "#c59b27";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // تدريجات
+        for (let i = 0; i < 360; i += 3) {
+            ctx.beginPath();
+            let length = (i % 30 === 0) ? 15 : 8;
+            ctx.moveTo(0, -radius + 6);
+            ctx.lineTo(0, -radius + 6 + length);
+            ctx.strokeStyle = (i % 30 === 0) ? "#e6bc6e" : "rgba(230, 188, 110, 0.4)";
+            ctx.lineWidth = (i % 30 === 0) ? 2 : 1;
+            ctx.stroke();
+            ctx.rotate(3 * Math.PI / 180);
+        }
+
+        // النجمة الذهبية
+        const drawRose = (sides, rMax, rMin) => {
+            for (let i = 0; i < sides; i++) {
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -rMax);
+                let radSide = (360 / (sides * 2)) * Math.PI/180;
+                ctx.lineTo(rMin * Math.sin(radSide), -rMin * Math.cos(radSide));
+                ctx.fillStyle = "#e6bc6e";
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, -rMax);
+                ctx.lineTo(-rMin * Math.sin(radSide), -rMin * Math.cos(radSide));
+                ctx.fillStyle = "#1b140f";
+                ctx.fill();
+                ctx.rotate((360/sides) * Math.PI/180);
+            }
+        };
+        drawRose(4, radius - 35, 32);
+        ctx.rotate(45 * Math.PI/180);
+        drawRose(4, radius - 55, 22);
+        ctx.rotate(-45 * Math.PI/180);
+
+        // كتابة الاتجاهات
+        ctx.font = "bold 20px 'Reem Kufi'";
+        ctx.fillStyle = "#f5e6c8";
+        ctx.textAlign = "center";
+        ctx.fillText("N", 0, -(radius - 28));
+        ctx.fillText("S", 0, (radius - 28));
+        ctx.fillText("E", (radius - 28), 0);
+        ctx.fillText("W", -(radius - 28), 0);
+
+        // الدائرة المركزية
+        ctx.beginPath();
+        ctx.arc(0, 0, 22, 0, 2*Math.PI);
+        ctx.fillStyle = "#1b140f";
+        ctx.fill();
+        ctx.strokeStyle = "#c59b27";
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, 12, 0, 2*Math.PI);
+        ctx.fillStyle = "#e6bc6e";
+        ctx.fill();
+
+        // السهم الأخضر للقبلة
+        if (qiblaBearing !== null) {
+            ctx.save();
+            ctx.rotate(qiblaBearing * Math.PI/180);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(12, -20);
+            ctx.lineTo(0, -(radius - 38));
+            ctx.fillStyle = "#1e7e43";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-12, -20);
+            ctx.lineTo(0, -(radius - 38));
+            ctx.fillStyle = "#2ecc71";
+            ctx.fill();
+            ctx.restore();
+        }
+
+        ctx.restore();
+    }
+
+    // --- Google Map initialization (يتم استدعاؤها بعد تحميل الـ API) ---
+    window.initMap = function() {
+        if (!userLat || !userLon) {
+            // خريطة افتراضية لحين الحصول على الموقع
+            const defaultCenter = { lat: 21.4225, lng: 39.8262 };
+            map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 2,
+                center: defaultCenter,
+                mapTypeId: "satellite",
+                disableDefaultUI: true,
+                zoomControl: true,
+                gestureHandling: "cooperative"
+            });
+            marker = new google.maps.Marker({ position: defaultCenter, map: map });
+            return;
+        }
+        const center = { lat: userLat, lng: userLon };
+        map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 15,
+            center: center,
+            mapTypeId: "satellite",
+            disableDefaultUI: false,
+            zoomControl: true,
+            fullscreenControl: false
+        });
+        marker = new google.maps.Marker({ position: center, map: map, title: "موقعك الحالي" });
+    };
+
+    function updateMapLocation() {
+        if (map && userLat && userLon) {
+            const pos = { lat: userLat, lng: userLon };
+            map.setCenter(pos);
+            if (marker) marker.setPosition(pos);
+            else marker = new google.maps.Marker({ position: pos, map: map });
+            map.setZoom(16);
+        }
+    }
+
+    // --- طلب الموقع بدقة عالية ---
+    function requestLocation() {
+        return new Promise((resolve) => {
+            if (!navigator.geolocation) {
+                locationCoordsSpan.innerHTML = "❌ جهازك لا يدعم GPS";
+                resolve(false);
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    userLat = pos.coords.latitude;
+                    userLon = pos.coords.longitude;
+                    qiblaBearing = calculateQibla(userLat, userLon);
+                    locationCoordsSpan.innerHTML = `📍 ${formatDMS(userLat, userLon)}`;
+                    // تحديث الخريطة إن وجدت
+                    if (typeof google !== 'undefined' && map) {
+                        updateMapLocation();
+                    } else if (typeof google !== 'undefined') {
+                        window.initMap();
+                    }
+                    resolve(true);
+                },
+                (err) => {
+                    console.error(err);
+                    locationCoordsSpan.innerHTML = "⚠️ لم يتمكن من تحديد موقعك. استخدم إحداثيات مكة تقريبياً.";
+                    userLat = MECCA_LAT;
+                    userLon = MECCA_LON;
+                    qiblaBearing = 0;
+                    if (typeof google !== 'undefined' && map) updateMapLocation();
+                    resolve(false);
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+        });
+    }
+
+    // --- تفعيل البوصلة (الحصول على الاتجاه الحقيقي) ---
+    function initCompass() {
+        if (window.DeviceOrientationEvent) {
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                requestBtn.onclick = async () => {
+                    try {
+                        const perm = await DeviceOrientationEvent.requestPermission();
+                        if (perm === 'granted') {
+                            window.addEventListener('deviceorientationabsolute', handleOrientation, true);
+                            compassPermission = true;
+                            requestBtn.style.display = 'none';
+                            await requestLocation();
+                            updateUI();
+                        } else {
+                            alignmentStatusDiv.innerText = '❌ تم رفض صلاحية البوصلة';
+                        }
+                    } catch(e) { console.error(e); }
+                };
+            } else {
+                // أندرويد وأجهزة أخرى
+                window.addEventListener('deviceorientationabsolute', handleOrientation, true);
+                compassPermission = true;
+                requestBtn.style.display = 'none';
+                requestLocation().then(() => updateUI());
+            }
+        } else {
+            alignmentStatusDiv.innerText = '⚠️ مستشعرات الاتجاه غير متوفرة';
+        }
+    }
+
+    function handleOrientation(e) {
+        // استخدام deviceorientationabsolute إن وجد للحصول على الشمال الحقيقي
+        let heading = null;
+        if (e.webkitCompassHeading !== undefined) {
+            heading = e.webkitCompassHeading; // iOS true heading
+        } else if (e.absolute && e.alpha !== null) {
+            heading = 360 - e.alpha; // لاحظ أن alpha هي الزاوية من الشمال المغناطيسي، نحولها
+        } else if (e.alpha !== null) {
+            heading = (360 - e.alpha) % 360;
+        }
+        if (heading !== null) {
+            deviceTrueHeading = (heading + 360) % 360;
+            updateUI();
+        }
+    }
+
+    // --- resize canvas ---
+    function resizeCanvas() {
+        const container = canvas.parentElement;
+        const size = container.clientWidth;
+        canvas.width = size * 2;
+        canvas.height = size * 2;
+        width = size * 2; height = size * 2;
+        centerX = width / 2; centerY = height / 2;
+        radius = (width / 2) - 22;
+        drawCompass();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    initCompass();
+
+    function renderLoop() {
+        drawCompass();
+        requestAnimationFrame(renderLoop);
+    }
+    renderLoop();
+
+    // إظهار رسالة الطلب في البداية
+    setTimeout(() => {
+        if (!compassPermission) {
+            document.getElementById('mapPermissionBanner').style.display = 'block';
+        }
+    }, 500);
+</script>
+</body>
+</html>
